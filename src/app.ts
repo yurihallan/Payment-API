@@ -3,12 +3,16 @@ import cors from "cors";
 import pool from "./config/database.js";
 import paymentRouters from "./routes/payment.routes.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
+import swaggerUi from "swagger-ui-express";
+import swaggerSpec from "./config/swagger.js";
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-
+//Swagger
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+//Routes
 app.get("/", (req, res) => {
   res.status(200).send("Payment API is running");
 });
@@ -38,7 +42,7 @@ app.get("/db-test", async (req, res) => {
 });
 
 app.use("/api/payments", paymentRouters);
-
+//Centralized error handling
 app.use(errorMiddleware);
 
 export default app;
