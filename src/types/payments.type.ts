@@ -16,9 +16,21 @@ export interface Payment {
   updated_at: Date;
 }
 
-export interface CreatePaymentRequest {
-  amount: number;
+export interface CreatePaymentData {
+  amountInCents: number;
   currency: string;
   method: PaymentMethod;
   description?: string;
+}
+
+export interface GatewayPaymentResponse {
+  id: string;
+  status: PaymentStatus;
+  amount?: number;
+  currency?: string;
+  reference?: string;
+  method?: string;
+  environment?: string;
+  simulation?: boolean;
+  pix_code?: string;
 }
