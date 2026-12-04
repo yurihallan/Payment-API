@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import pool from "./config/database.js";
 
 const app = express();
 
@@ -15,6 +16,23 @@ app.get("/health", (req, res) => {
     status: "ok",
     message: "API is running",
   });
+});
+
+app.get("/db-test", async (req, res) => {
+  try {
+    const result = await pool.query("SELECT NOW() as current_time");
+
+    res.status(200).json({
+      status: "ok",
+      current_time: result.rows[0].current_time,
+    });
+  } catch (error) {
+    console.error("Database connection error:", error);
+    res.status(500).json({
+      status: "error",
+      message: "Database connection failed",
+    });
+  }
 });
 
 export default app;
