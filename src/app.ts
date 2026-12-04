@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import pool from "./config/database.js";
 import paymentRouters from "./routes/payment.routes.js";
+import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 const app = express();
 
@@ -37,5 +38,7 @@ app.get("/db-test", async (req, res) => {
 });
 
 app.use("/api/payments", paymentRouters);
+
+app.use(errorMiddleware);
 
 export default app;
