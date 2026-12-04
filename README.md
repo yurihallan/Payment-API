@@ -15,21 +15,24 @@ A aplicação foi desenvolvida com foco em organização, separação de respons
 - Integração com gateway de pagamento em ambiente Sandbox/Staging.
 - Persistência do histórico de pagamentos em PostgreSQL.
 - Documentação interativa da API utilizando Swagger.
+- Validação de dados de entrada utilizando schemas com Zod.
+- Tratamento de dados inválidos e respostas de erro apropriadas.
 
 ## 2. Tecnologias utilizadas
 
 As principais tecnologias utilizadas no desenvolvimento foram:
 
-| Tecnologia        | Finalidade                                  |
-| ----------------- | ------------------------------------------- |
-| Node.js           | Ambiente de execução                        |
-| TypeScript        | Tipagem estática e desenvolvimento          |
-| Express           | Framework para construção da API REST       |
-| PostgreSQL        | Banco de dados relacional                   |
-| Docker Compose    | Gerenciamento do ambiente do banco de dados |
-| Swagger / OpenAPI | Documentação e testes da API                |
-| Jest              | Framework para testes automatizados         |
-| Git               | Controle de versão                          |
+| Tecnologia        | Finalidade                                   |
+| ----------------- | -------------------------------------------- |
+| Node.js           | Ambiente de execução                         |
+| TypeScript        | Tipagem estática e desenvolvimento           |
+| Express           | Framework para construção da API REST        |
+| PostgreSQL        | Banco de dados relacional                    |
+| Docker Compose    | Gerenciamento do ambiente do banco de dados  |
+| Swagger / OpenAPI | Documentação e testes da API                 |
+| Jest              | Framework para testes automatizados          |
+| Git               | Controle de versão                           |
+| Zod               | Validação de dados e schemas das requisições |
 
 ## 3. Arquitetura do projeto
 
