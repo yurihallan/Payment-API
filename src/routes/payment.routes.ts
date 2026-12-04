@@ -7,8 +7,7 @@ import {
 } from "../validators/payment.validator.js";
 
 const paymentRouters = Router();
-/**
- 
+
 /**
  * @openapi
  * /api/payments:
