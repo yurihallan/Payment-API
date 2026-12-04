@@ -4,19 +4,22 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 CREATE TABLE IF NOT EXISTS payments (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
+    reference UUID NOT NULL UNIQUE,
+
     external_id VARCHAR(255) UNIQUE,
 
     amount BIGINT NOT NULL CHECK (amount > 0),
 
     currency VARCHAR(3) NOT NULL DEFAULT 'BRL',
 
-    status VARCHAR(30) NOT NULL DEFAULT 'PENDING'
+    method VARCHAR(30) NOT NULL DEFAULT 'pix',
+
+    status VARCHAR(30) NOT NULL DEFAULT 'pending'
         CHECK (status IN (
-            'PENDING',
-            'PROCESSING',
-            'APPROVED',
-            'REJECTED',
-            'CANCELLED'
+            'pending',
+            'approved',
+            'declined',
+            'failed'
         )),
 
     provider VARCHAR(50) NOT NULL DEFAULT 'JUNTOS_SE_FAZ',
