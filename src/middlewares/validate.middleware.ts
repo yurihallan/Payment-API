@@ -3,14 +3,11 @@ import { z } from "zod";
 
 export const validate = (schema: z.ZodType) => {
   return (req: Request, res: Response, next: NextFunction) => {
-    // console.log("Validation middleware executed");
-    //console.log("params:", req.params);
     const result = schema.safeParse({
       ...req.body,
       ...req.params,
       ...req.query,
     });
-    //console.log("validation result:", result.success);
 
     if (!result.success) {
       return res.status(400).json({
@@ -22,6 +19,8 @@ export const validate = (schema: z.ZodType) => {
         })),
       });
     }
+
+    res.locals.validatedData = result.data;
 
     next();
   };
