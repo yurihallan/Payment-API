@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: payment-api-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: payment_api
+      POSTGRES_USER: payment_user
+      POSTGRES_PASSWORD: payment_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - payment_api_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payment_user -d payment_api"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  payment_api_data:
