@@ -22,17 +22,17 @@ A aplicação foi desenvolvida com foco em organização, separação de respons
 
 As principais tecnologias utilizadas no desenvolvimento foram:
 
-| Tecnologia        | Finalidade                                   |
-| ----------------- | -------------------------------------------- |
-| Node.js           | Ambiente de execução                         |
-| TypeScript        | Tipagem estática e desenvolvimento           |
-| Express           | Framework para construção da API REST        |
-| PostgreSQL        | Banco de dados relacional                    |
-| Docker Compose    | Gerenciamento do ambiente do banco de dados  |
-| Swagger / OpenAPI | Documentação e testes da API                 |
-| Jest              | Framework para testes automatizados          |
-| Git               | Controle de versão                           |
-| Zod               | Validação de dados e schemas das requisições |
+| Tecnologia        | Finalidade                                       |
+| ----------------- | ------------------------------------------------ |
+| Node.js           | Ambiente de execução                             |
+| TypeScript        | Tipagem estática e desenvolvimento               |
+| Express           | Framework para construção da API REST            |
+| PostgreSQL        | Banco de dados relacional                        |
+| Docker Compose    | Gerenciamento do ambiente do banco de dados      |
+| Swagger / OpenAPI | Documentação e testes da API                     |
+| Vitest            | framework para testes unitários e de integração. |
+| Git               | Controle de versão                               |
+| Zod               | Validação de dados e schemas das requisições     |
 
 ## 3. Arquitetura do projeto
 
@@ -120,7 +120,31 @@ Após a inicialização, o serviço poderá ser acessado em:
 
 http://localhost:3000
 
-## 6. Variáveis de ambiente
+### 6 Executando os testes
+
+Executar os testes em modo interativo:
+
+```bash
+npm test
+
+```
+
+Executar todos os testes uma única vez:
+
+```bash
+npm run test:run
+
+```
+
+Banco de dados de testes
+
+Os testes de integração utilizam um banco PostgreSQL separado do ambiente de desenvolvimento.
+
+DATABASE_URL_TEST=postgresql://usuario:senha@localhost:5432/payment_api_test
+
+O banco de testes deve possuir a estrutura definida em src/database/schema.sql.
+
+## 7. Variáveis de ambiente
 
 O projeto utiliza variáveis de ambiente para centralizar configurações e evitar a exposição de informações sensíveis no código-fonte.
 
@@ -158,7 +182,7 @@ As variáveis acima são um modelo de documentação e devem ser ajustadas aos n
 
 **Importante:** o arquivo `.env` não deve ser versionado no Git. Apenas o `.env.example` deve ser disponibilizado no repositório.
 
-## 7. Integração com gateway de pagamento
+## 8. Integração com gateway de pagamento
 
 ### Gateway escolhido
 
@@ -180,7 +204,7 @@ O fluxo geral de criação de pagamentos funciona da seguinte maneira:
 
 O ambiente Sandbox/Staging simula as operações do gateway, enquanto o PostgreSQL é responsável pela persistência do histórico de pagamentos da aplicação.
 
-## 8. Documentação da API — Swagger
+## 9. Documentação da API — Swagger
 
 A documentação da API é disponibilizada por meio do Swagger UI, seguindo a especificação OpenAPI 3.0.
 
@@ -214,7 +238,7 @@ Por meio da interface Swagger é possível:
 6. Clique em **Execute**.
 7. Verifique o código HTTP e o conteúdo da resposta.
 
-## 9. Testes automatizados
+## 10. Testes automatizados
 
 O Jest foi selecionado como framework para execução de testes automatizados.
 
@@ -228,7 +252,7 @@ npm test
 
 > Os comandos e a cobertura dos testes devem corresponder aos testes efetivamente implementados e configurados no projeto.
 
-## 10. Utilização de inteligência artificial
+## 11. Utilização de inteligência artificial
 
 Durante o desenvolvimento do projeto, ferramentas de inteligência artificial foram utilizadas como apoio ao processo de desenvolvimento.
 
