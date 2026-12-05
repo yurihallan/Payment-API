@@ -238,21 +238,7 @@ Por meio da interface Swagger é possível:
 6. Clique em **Execute**.
 7. Verifique o código HTTP e o conteúdo da resposta.
 
-## 10. Testes automatizados
-
-O Jest foi selecionado como framework para execução de testes automatizados.
-
-Os testes devem validar o comportamento das funcionalidades da aplicação, incluindo regras de negócio e operações relacionadas aos pagamentos.
-
-Para executar os testes, utilize:
-
-```bash
-npm test
-```
-
-> Os comandos e a cobertura dos testes devem corresponder aos testes efetivamente implementados e configurados no projeto.
-
-## 11. Utilização de inteligência artificial
+## 10. Utilização de inteligência artificial
 
 Durante o desenvolvimento do projeto, ferramentas de inteligência artificial foram utilizadas como apoio ao processo de desenvolvimento.
 
