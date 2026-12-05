@@ -222,11 +222,12 @@ Por meio da interface Swagger é possível:
 
 ### Endpoints disponíveis
 
-| Método | Endpoint             | Descrição                                |
-| ------ | -------------------- | ---------------------------------------- |
-| GET    | `/health`            | Verifica a disponibilidade da API        |
-| POST   | `/api/payments`      | Cria um novo pagamento                   |
-| GET    | `/api/payments/{id}` | Consulta um pagamento pelo identificador |
+| Método | Endpoint             | Descrição                                                                             |
+| ------ | -------------------- | ------------------------------------------------------------------------------------- |
+| GET    | `/health`            | Verifica a disponibilidade da API                                                     |
+| GET    | `/db-test`           | verificar se sua API consegue estabelecer comunicação com o banco de dados PostgreSQL |
+| POST   | `/api/payments`      | Cria um novo pagamento                                                                |
+| GET    | `/api/payments/{id}` | Consulta um pagamento pelo identificador                                              |
 
 ### Como testar
 
