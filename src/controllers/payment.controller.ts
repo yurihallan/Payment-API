@@ -30,7 +30,7 @@ class PaymentController {
 
   async findById(req: Request, res: Response): Promise<void> {
     try {
-      const id = res.locals.validatedData;
+      const { id } = res.locals.validatedData;
 
       const payment = await paymentService.findById(id);
 
