@@ -253,4 +253,3 @@ A utilização teve como objetivo auxiliar em atividades como:
 
 As sugestões geradas por inteligência artificial foram utilizadas como suporte, sendo necessário analisar, validar e adaptar as soluções ao contexto e aos requisitos do projeto.
 
-A implementação, as decisões técnicas e a validação do funcionamento da aplicação são responsabilidades do desenvolvedor.
